@@ -1,2 +1,35 @@
-{"title":"OpenDirector × VAMA","order":["cover","about","price","workflows","mysivi","vama","plan"],
- "sections":[{"name":"Intro","start":"cover"},{"name":"Who we are","start":"about"},{"name":"Why OpenDirector","start":"price"},{"name":"Proof","start":"mysivi"},{"name":"Plan","start":"plan"}]}
+{
+ "title": "OpenDirector × VAMA",
+ "order": [
+  "cover",
+  "about",
+  "price",
+  "workflows",
+  "mysivi",
+  "ads",
+  "help",
+  "credits"
+ ],
+ "sections": [
+  {
+   "name": "Intro",
+   "start": "cover"
+  },
+  {
+   "name": "Who we are",
+   "start": "about"
+  },
+  {
+   "name": "Why OpenDirector",
+   "start": "price"
+  },
+  {
+   "name": "Proof",
+   "start": "mysivi"
+  },
+  {
+   "name": "For VAMA",
+   "start": "help"
+  }
+ ]
+}

@@ -162,3 +162,70 @@ em{font-style:normal;color:var(--pink)}
 .s-vama .tag{top:16px;bottom:auto}
 .s-plan td{padding:32px 20px 32px 0}
 .s-plan .inc{top:0}
+:root{--hf:#D1FE17}
+/* about v3 */
+.s-about .left{width:560px}.s-about .wall{left:640px}
+.s-about .facts{margin-top:28px}
+.quote{margin-top:30px;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:26px 30px}
+.quote .qh{display:flex;align-items:center;gap:16px}.quote .qh img{width:56px;height:56px;border-radius:14px}
+.quote .qh b{display:block;font-size:24px}.quote .qh span{font-size:18px;color:var(--mute)}
+.quote .qn{display:flex;align-items:baseline;gap:18px;margin-top:20px;font-family:'Anton',Impact,sans-serif}
+.quote .b4{font-size:72px;color:#5a5a66;line-height:1}.quote .ar{font-size:44px;color:var(--pink)}.quote .af{font-size:88px;color:var(--pink);line-height:1}
+.quote .ql{font-size:20px;color:var(--mute);margin-top:4px}
+.quote .qt{font-size:21px;line-height:1.45;color:#e6e6ec;margin-top:16px;font-style:italic}
+.tile{height:140px}
+/* price: Higgsfield green */
+.br.hf i{background:var(--hf)}.br.hf span{color:var(--hf)}
+.vs .h b{color:var(--hf)}
+.legend img.hflogo{height:22px;width:auto;margin-right:-2px}
+/* mysivi v3 */
+.ba{display:flex;align-items:stretch;gap:22px;margin-top:40px}
+.ba>div:not(.arr){flex:1;border-radius:22px;padding:24px 30px;border:1.5px solid var(--line);background:var(--panel)}
+.ba .now{background:var(--pink)!important;border-color:var(--pink)!important;color:#070708}
+.ba small{font:500 18px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ba .now small,.ba .now span{color:#070708}
+.ba b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:110px;line-height:1;margin-top:8px}
+.ba .was b{color:#6a6a76}
+.ba span{font-size:22px;color:var(--mute)}
+.ba .arr{align-self:center;font-size:56px;color:var(--pink)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.mini div{border-left:4px solid var(--pink);padding-left:18px}
+.mini b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:50px;line-height:1;display:block}
+.mini span{font-size:19px;color:var(--mute);display:block;margin-top:6px}
+.s-my h2{font-size:100px}
+/* ads gallery */
+.gal{display:flex;gap:14px;height:420px}
+.gal .ad{position:relative;flex:1;height:420px;border-radius:20px}
+.gal .tag{font-size:15px;padding:6px 12px;left:10px;bottom:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.strip div{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:20px 26px}
+.strip b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:60px;color:var(--pink);line-height:1;display:block}
+.strip span{font-size:21px;color:var(--mute);display:block;margin-top:6px}
+/* help */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.pl{background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:40px 40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pl::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--pink)}
+.pl .n{font:500 20px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.pl b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:104px;line-height:1;margin-top:34px;white-space:nowrap}
+.pl h3{font-size:36px;margin-top:30px}
+.pl p{font-size:24px;line-height:1.45;color:var(--mute);margin-top:14px}
+.on .pl{animation:rise .55s ease both}.on .pl:nth-child(2){animation-delay:.1s}.on .pl:nth-child(3){animation-delay:.2s}
+/* credits */
+.coin{position:absolute;left:0;top:0;width:520px;height:620px;border-radius:30px;background:linear-gradient(160deg,#ff3d8b 0%,#c4246a 100%);color:#070708;padding:44px;display:flex;flex-direction:column}
+.coin .mono{font-size:18px}
+.coin b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:150px;line-height:.92;margin-top:auto;text-transform:uppercase}
+.coin b em{color:#fff}
+.coin p{font-size:26px;font-weight:700;margin-top:26px}
+.rules{position:absolute;left:580px;top:0;width:560px;display:flex;flex-direction:column;gap:26px}
+.rules div{border-left:4px solid var(--pink);padding-left:24px}
+.rules h3{font-size:32px}.rules p{font-size:22px;line-height:1.4;color:var(--mute);margin-top:6px}
+.eg{position:absolute;right:0;top:0;width:520px;background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:32px 34px}
+.eg .mono{font-size:18px;color:var(--pink)}
+.eg div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.eg div:last-child{border-bottom:0}
+.eg div span{font-size:22px;color:#e6e6ec}.eg div b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:44px;color:var(--pink);white-space:nowrap}
+.pillars{height:480px}
+.s-help .bottom{position:absolute;left:0;bottom:0;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:64px;line-height:1}
+.coin b{font-size:112px;white-space:nowrap}
+.eg div span{font-size:20px}
+.s-ads .gal .ad:nth-child(3) .tag{bottom:auto;top:10px}
