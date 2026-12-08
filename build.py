@@ -2,23 +2,19 @@
 import json, re, pathlib
 R = pathlib.Path(__file__).parent
 d = json.loads((R/'src/deck.json').read_text())
-css = (R/'src/deck.css').read_text() + '\n' + (R/'src/theme.css').read_text()
+css = (R/'src/deck.css').read_text()
 slides = []
-LOGO = 'https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'
 for i, sid in enumerate(d['order']):
     h = (R/f'src/slides/{sid}.html').read_text()
     h = re.sub(r'<aside>.*?</aside>', '', h, flags=re.S)
     h = h.replace('<section ', f'<section data-i="{i}" ', 1)
-    starts = [v['start'] for v in d['sections'].values()]
-    names = ['Who we are', 'Why OpenDirector', 'Proof and plan']
-    sect = names[max(j for j, st in enumerate(starts) if d['order'].index(st) <= i)]
+    sect = [x['name'] for x in d['sections'] if d['order'].index(x['start']) <= i][-1]
     n = len(d['order'])
-    top = f'<div class="gridov"></div><div class="top"><div class="lock"><img src="{LOGO}" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>'
+    top = f'<div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>'
     foot = f'<div class="foot"><span class="mono num"><b>{i+1:02d}</b> / {n:02d}</span><div class="bar"><i style="width:{(i+1)/n*100:.1f}%"></i></div><span class="mono sect">{sect}</span></div><div class="grain"></div>'
     h = re.sub(r'(<section[^>]*>)', lambda m: m.group(1) + top, h, count=1)
     h = h.replace('</section>', foot + '</section>')
     slides.append(h)
-LOGO_ = 'https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{d['title']}</title>

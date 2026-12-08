@@ -11,267 +11,316 @@ html,body{height:100%;background:#000;overflow:hidden}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 #stage>section.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 #stage>section:not(.on) *{animation:none!important}
-section{padding:128px;background:#F4F3EE;color:#14160F;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
-section.dark{background:#111310;color:#F4F3EE}
-section.lime{background:#C8F031;color:#111310}
-h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;font-weight:700}
-h1{font-size:112px;line-height:1.02;letter-spacing:-0.02em}
-h2{font-size:64px;line-height:1.08;letter-spacing:-0.01em;margin-top:20px}
-h3{font-size:32px;line-height:1.2}
-p{font-size:28px;line-height:1.4;margin:0}
-.eyebrow{font-size:24px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4F6B00}
-.dark .eyebrow{color:#C8F031}
-.lead{font-size:32px;line-height:1.4;color:#4A5045;margin-top:28px;max-width:1300px}
-.dark .lead{color:#BFC4B8}
-.note{font-size:24px;line-height:1.4;color:#4A5045}
-.dark .note{color:#BFC4B8}
-.brand{position:absolute;left:128px;bottom:64px;width:900px;font-size:24px;font-weight:600;letter-spacing:0.08em;color:#4A5045}
-.dark .brand{color:#BFC4B8}
-.cover-title{margin-top:28px;max-width:1500px}
-.cover-sub{font-size:40px;line-height:1.3;color:#BFC4B8;margin-top:40px;max-width:1400px}
-.hl{color:#C8F031}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
-.stat{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:20px;padding:36px 32px}
-.dark .stat{background:#1B1E19;border-color:#2C3029}
-.stat .num{font-family:'Space Grotesk',Arial,sans-serif;font-size:88px;font-weight:700;line-height:1;color:#14160F}
-.dark .stat .num{color:#C8F031}
-.stat .lbl{font-size:26px;line-height:1.35;color:#4A5045;margin-top:18px}
-.dark .stat .lbl{color:#BFC4B8}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
-.step{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:18px;padding:28px 24px}
-.step .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:#4F6B00}
-.step h3{margin-top:12px;font-size:30px}
-.step p{font-size:24px;line-height:1.35;color:#4A5045;margin-top:12px}
-.step.you{background:#C8F031;border-color:#C8F031}
-.step.you .n,.step.you p{color:#111310}
-.callout{margin-top:40px;display:flex;gap:16px;align-items:center}
-.pill{display:inline-block;background:#111310;color:#C8F031;border-radius:999px;padding:10px 24px;font-size:24px;font-weight:600}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
-.facts{display:flex;flex-direction:column;gap:20px}
-.fact{border-left:6px solid #C8F031;padding:4px 0 4px 28px}
-.fact h3{font-size:36px}
-.fact p{font-size:26px;color:#BFC4B8;margin-top:6px}
-.quote{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;line-height:1.2;font-weight:600}
-.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
-.card{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:20px;padding:32px 30px}
-.card .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:#4F6B00}
-.card h3{margin-top:12px}
-.card p{font-size:24px;line-height:1.4;color:#4A5045;margin-top:12px}
-.band{margin-top:32px;background:#111310;color:#F4F3EE;border-radius:20px;padding:28px 36px;display:flex;gap:48px}
-.band p{font-size:26px}
-.band b{color:#C8F031}
-table.grid{border-collapse:collapse;margin-top:48px;width:100%}
-table.grid th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#4A5045;font-weight:600;padding:0 24px 18px 0;border-bottom:3px solid #14160F}
-table.grid td{font-size:32px;padding:22px 24px 22px 0;border-bottom:2px solid #DAD9D0}
-table.grid td.big{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.plan .card h3{font-size:34px}
-.todo{display:flex;flex-direction:column;gap:0;margin-top:48px}
-.todo .row{display:grid;grid-template-columns:96px 1fr 260px;align-items:center;padding:24px 0;border-bottom:2px solid #2C3029}
-.todo .row .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700;color:#C8F031}
-.todo .row h3{font-size:32px;color:#F4F3EE}
-.todo .row p{font-size:24px;color:#BFC4B8;margin-top:4px}
-.todo .row .who{font-size:24px;font-weight:600;color:#C8F031;text-align:right}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.stat,.step,.card,.fact,.todo .row{animation:rise .5s ease both}
-.stat:nth-child(2),.step:nth-child(2),.card:nth-child(2),.fact:nth-child(2),.todo .row:nth-child(2){animation-delay:.08s}
-.stat:nth-child(3),.step:nth-child(3),.card:nth-child(3),.fact:nth-child(3),.todo .row:nth-child(3){animation-delay:.16s}
-.stat:nth-child(4),.step:nth-child(4),.card:nth-child(4),.fact:nth-child(4),.todo .row:nth-child(4){animation-delay:.24s}
-.step:nth-child(5),.todo .row:nth-child(5){animation-delay:.32s}
-.step:nth-child(6){animation-delay:.4s}
-.about{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;margin-top:56px}
-.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
-.chip{background:#1B1E19;border:2px solid #2C3029;color:#F4F3EE;border-radius:999px;padding:12px 26px;font-size:26px;font-weight:600}
-.chip.me{background:#C8F031;border-color:#C8F031;color:#111310}
-.grp+.grp{margin-top:44px}
-.grp .note{text-transform:uppercase;letter-spacing:0.1em;font-weight:600;font-size:24px}
-.pricewrap{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;margin-top:48px}
-table.price{border-collapse:collapse;width:100%}
-table.price th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#4A5045;font-weight:600;padding:0 20px 18px 0;border-bottom:3px solid #14160F}
-table.price td{font-size:34px;padding:26px 20px 26px 0;border-bottom:2px solid #DAD9D0}
-table.price td.od{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
-table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#4F6B00}
-.side{display:flex;flex-direction:column;gap:20px}
-.usp{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;margin-top:56px}
-.vs{display:flex;gap:20px}
-.vs .stat{flex:1}
-.wf{display:flex;flex-direction:column;gap:20px}
-.wf .card{background:#1B1E19;border-color:#2C3029}
-.wf .card h3{color:#F4F3EE}
-.wf .card p{color:#BFC4B8}
-.wf .card .n{color:#C8F031}
-.wf{gap:16px}
-.wf .card{padding:24px 30px}
-.stat .num{font-size:72px}
-
-/* Look of the IIT-B workshop decks (Rain Confession): ink, grid, grain, vignette, pink, Anton + DM Sans + JetBrains Mono */
-:root{--ink:#070708;--panel:#111114;--panel2:#17171b;--line:#26262e;--text:#f6f6f8;--mute:#9d9daa;--pink:#ff3d8b;--violet:#9b7bf2}
-#stage>section{background:var(--ink)!important;color:var(--text);isolation:isolate;padding:176px 96px 150px;font-family:'DM Sans',system-ui,sans-serif}
+:root{--ink:#070708;--panel:#111114;--panel2:#17171b;--line:#26262e;--text:#f6f6f8;--mute:#9d9daa;--pink:#ff3d8b;--violet:#9b7bf2;--paper:#f4f3f1}
+#stage>section{background:var(--ink);color:var(--text);isolation:isolate;font-family:'DM Sans',system-ui,sans-serif}
 #stage>section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
-.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
-.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite!important}
+.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
-.top{position:absolute;left:96px;right:96px;top:56px;display:flex;align-items:center;justify-content:space-between;z-index:30}
-.lock{display:flex;align-items:center;gap:22px}.lock img{height:40px;width:auto;display:block}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute)}
-.lock .vama{font-family:'DM Sans',sans-serif;font-weight:700;font-size:34px;letter-spacing:.02em;color:var(--text)}
+.top{position:absolute;left:96px;right:96px;top:52px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.lock{display:flex;align-items:center;gap:22px}.lock img{height:38px;width:auto;display:block}.lock .vama{height:46px}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute)}
 .top .meta{font-size:18px;color:var(--mute)}
-.foot{position:absolute;left:96px;right:96px;bottom:48px;display:flex;align-items:center;gap:28px;z-index:30}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;gap:28px;z-index:30}
 .foot .num{font-size:18px;color:var(--mute);white-space:nowrap}.foot .num b{color:var(--text);font-weight:500}
 .foot .bar{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.foot .bar i{display:block;height:100%;background:var(--pink)}
 .foot .sect{font-size:18px;color:var(--pink);white-space:nowrap}
 /* type */
-h1,h2{font-family:'Anton','Impact','Arial Narrow',sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.005em!important;line-height:.9!important}
-h2{font-size:96px!important;margin-top:18px!important;white-space:nowrap}
-h3{font-family:'DM Sans',sans-serif!important;font-weight:700!important}
+.kick{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--pink);display:block;margin-bottom:18px}
+h1,h2{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+h2{font-size:92px}
+h3{font-family:'DM Sans',sans-serif;font-weight:700;margin:0}
+p{margin:0}
 em{font-style:normal;color:var(--pink)}
-p{font-family:'DM Sans',sans-serif}
-.eyebrow{font-family:'JetBrains Mono',monospace!important;font-size:22px!important;font-weight:500!important;letter-spacing:.14em!important;color:var(--pink)!important}
-.lead,.note,.brand{color:var(--mute)!important}
-.quote{font-family:'DM Sans',sans-serif!important;font-weight:700!important;color:var(--text)}
+.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;z-index:5}
+.hd .side{font-size:26px;line-height:1.4;color:var(--mute);max-width:560px;text-align:right}
+.body{position:absolute;left:96px;right:96px;top:330px;bottom:120px;z-index:5}
+/* ad cards */
+.ad{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.6);background:#000}
+.ad img{display:block;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;bottom:16px;background:rgba(7,7,8,.82);border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+.tag b{color:var(--pink);font-weight:500}
 /* cover */
-.cbg{position:absolute;inset:0;z-index:-3;background:url(https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/a22892cbf6d946b1a0dc72ac1d91ea6e/deckB-bg-title.jpg) 60% 50%/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate!important}
-@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
-.shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,7,8,.97) 0%,rgba(7,7,8,.86) 40%,rgba(7,7,8,.25) 74%,rgba(7,7,8,.05) 100%),linear-gradient(0deg,rgba(7,7,8,.9) 0%,rgba(7,7,8,0) 35%)}
-#cover{padding-top:150px}
-#cover .cover-title{font-size:190px!important;width:1200px;margin-top:24px!important}
-#cover .cover-sub{font-size:42px;line-height:1.25;color:#efeff4;margin-top:36px;font-weight:500;max-width:1100px}
-#cover .cover-sub b{color:var(--pink);font-weight:700}
-.who{position:absolute;left:96px;bottom:150px;display:flex;align-items:center;gap:28px;z-index:5}
-.who img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--pink)}
-.who b{display:block;font-size:34px;font-weight:700}
-.who .mono{display:block;font-size:20px;color:var(--mute);margin-top:8px}
-/* panels */
-.stat,.card,.step{background:var(--panel)!important;border:1.5px solid var(--line)!important}
-.stat .num{font-family:'Anton',Impact,sans-serif!important;font-weight:400!important;font-size:96px!important;color:var(--pink)!important;letter-spacing:.01em}
-.stat .lbl,.card p,.step p{color:var(--mute)!important}
-.card h3,.step h3{color:var(--text)}
-.card .n,.step .n{font-family:'JetBrains Mono',monospace!important;font-weight:500!important;text-transform:uppercase;letter-spacing:.08em;font-size:20px!important;color:var(--pink)!important}
-.step.you{background:var(--pink)!important;border-color:var(--pink)!important}
-.step.you h3,.step.you p,.step.you .n{color:#070708!important}
-.vs .stat:last-child .num{color:var(--mute)!important}
-table.price th,table.grid th{font-family:'JetBrains Mono',monospace!important;text-transform:uppercase;letter-spacing:.1em;font-size:18px!important;color:var(--mute)!important;border-bottom-color:var(--text)!important}
-table.price td{border-bottom-color:var(--line)}
-table.price td.od,table.price td.save,table.grid td.big{font-family:'Anton',Impact,sans-serif!important;font-weight:400!important;font-size:42px!important;letter-spacing:.01em}
-table.price td.save{color:var(--pink)}
-.band{background:var(--panel2);border:1.5px solid var(--line)}
-.band b{color:var(--pink)}
-.pill{background:rgba(17,17,20,.72);border:1.5px solid rgba(255,255,255,.22);color:var(--text);font-weight:500}
-.chip{background:rgba(17,17,20,.72);border:1.5px solid rgba(255,255,255,.22);font-weight:500}
-.chip.me{background:var(--pink);border-color:var(--pink);color:#070708}
-.fact{border-left-color:var(--pink)}
-.hl{color:var(--pink)}
-.vs .stat .num{white-space:nowrap;font-size:84px!important}
-#cover .brand{position:absolute;left:96px;bottom:150px;width:1200px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;font-weight:500;color:var(--mute)!important}
+.s-cover .copy{position:absolute;left:96px;top:170px;width:1000px;z-index:5}
+.s-cover .lockup{display:flex;align-items:center;gap:30px;margin-bottom:56px}
+.s-cover .lockup .od{height:62px}.s-cover .lockup .vm{height:86px}.s-cover .lockup span{font-family:'JetBrains Mono',monospace;font-size:34px;color:var(--mute)}
+.s-cover h1{font-size:136px}
+.s-cover .sub{font-size:34px;line-height:1.35;color:#e6e6ec;margin-top:40px;max-width:900px}
+.s-cover .sub b{color:var(--pink);font-weight:700}
+.s-cover .prep{position:absolute;left:96px;bottom:120px;font-size:20px;color:var(--mute);z-index:5}
+.s-cover .a1{left:1120px;top:250px;width:330px;height:418px;transform:rotate(-7deg)}
+.s-cover .a2{left:1330px;top:170px;width:360px;height:640px;z-index:3}
+.s-cover .a3{left:1560px;top:300px;width:300px;height:380px;transform:rotate(7deg)}
+/* about */
+.s-about .left{position:absolute;left:0;top:0;width:520px}
+.s-about .big{font-size:44px;line-height:1.2;font-weight:700}
+.s-about .big em{font-weight:700}
+.s-about .spc{margin-top:32px;display:inline-flex;align-items:center;gap:14px;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:12px 24px;font-size:24px;font-weight:500}
+.s-about .spc i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:block}
+.s-about .facts{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+.s-about .facts div{border-left:4px solid var(--pink);padding-left:22px}
+.s-about .facts b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:56px;line-height:1;display:block}
+.s-about .facts span{font-size:22px;color:var(--mute)}
+.s-about .wall{position:absolute;left:600px;right:0;top:0}
+.s-about .grp{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:18px;color:var(--mute);margin:0 0 14px}
+.s-about .grp+.tiles{margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tile{position:relative;background:var(--paper);border-radius:18px;height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile img.ic{width:62px;height:62px;border-radius:15px;object-fit:cover}
+.tile img.wm{max-width:150px;max-height:58px;object-fit:contain}
+.tile span{font-size:18px;font-weight:700;color:#141418}
+.tile.me{outline:4px solid var(--pink);outline-offset:-4px}
+.tile.me::after{content:"YOU";position:absolute;top:10px;right:10px;background:var(--pink);color:#070708;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
+/* price */
+.s-price .chart{position:absolute;left:0;top:0;width:1020px}
+.s-price .ch-h{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:18px;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:14px}
+.row3{display:grid;grid-template-columns:120px 1fr 150px;align-items:center;gap:24px;padding:26px 0;border-bottom:1.5px solid var(--line)}
+.row3 .res{font-family:'Anton',Impact,sans-serif;font-size:44px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.br{display:flex;align-items:center;gap:16px;font-size:22px}
+.br i{display:block;height:30px;border-radius:6px}
+.br.od i{background:var(--pink)}.br.hf i{background:#3a3a44}
+.br b{font-weight:700}.br.hf span{color:var(--mute)}
+.row3 .sv{font-family:'Anton',Impact,sans-serif;font-size:56px;color:var(--pink);text-align:right;line-height:1}
+.row3 .sv small{display:block;font:500 16px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mute);margin-top:6px}
+.legend{display:flex;gap:28px;margin-top:20px;font-size:20px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:10px}.legend i{width:16px;height:16px;border-radius:4px;display:block}
+.s-price .cards{position:absolute;right:0;top:0;width:620px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:30px 34px}
+.card .k{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:18px;color:var(--pink)}
+.card h3{font-size:34px;margin-top:10px}
+.card p{font-size:22px;line-height:1.45;color:var(--mute);margin-top:10px}
+.vs{display:flex;align-items:flex-end;gap:26px;margin-top:16px}
+.vs div{display:flex;flex-direction:column}
+.vs b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:76px;line-height:1}
+.vs .o b{color:var(--pink)}.vs .h b{color:#5a5a66}
+.vs span{font-size:18px;color:var(--mute);margin-top:6px}
+.src{position:absolute;left:0;bottom:0;font-size:18px;color:#6e6e7a}
+/* workflows */
+.s-wf .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.wf{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.wf .shot{height:330px;position:relative;overflow:hidden;background:#0c0c0e;border-bottom:1.5px solid var(--line)}
+.wf .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.wf .duo{display:flex;gap:12px;justify-content:center;align-items:center;height:100%;padding:18px}
+.wf .duo img{height:100%;width:auto;border-radius:14px;object-fit:cover}
+.wf .duo .ar{font-size:40px;color:var(--pink)}
+.wf .txt{padding:28px 32px}
+.wf .n{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;font-size:18px;color:var(--pink);text-transform:uppercase}
+.wf h3{font-size:34px;margin-top:10px;line-height:1.15}
+.wf p{font-size:22px;line-height:1.45;color:var(--mute);margin-top:12px}
+/* mysivi */
+.s-my .brand{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.s-my .brand img{width:84px;height:84px;border-radius:20px}
+.s-my .brand b{font-size:34px;display:block}.s-my .brand span{font-size:22px;color:var(--mute)}
+.s-my .left{position:absolute;left:96px;top:150px;width:1060px;z-index:5}
+.s-my h2{font-size:104px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.stat{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:26px 30px}
+.stat b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:84px;line-height:1;color:var(--pink);display:block}
+.stat span{font-size:22px;line-height:1.35;color:var(--mute);display:block;margin-top:10px}
+.s-my .b1{left:1250px;top:150px;width:330px;height:587px;transform:rotate(-4deg)}
+.s-my .b2{left:1500px;top:250px;width:310px;height:551px;transform:rotate(5deg)}
+/* vama */
+.s-vama .row{position:absolute;left:0;right:0;top:0;height:420px}
+.s-vama .ad{position:absolute;top:0}
+.s-vama .v1{left:0;width:336px;height:425px}
+.s-vama .v2{left:360px;width:336px;height:425px}
+.s-vama .v3{left:720px;width:240px;height:425px}
+.s-vama .v4{left:984px;width:240px;height:425px}
+.s-vama .proof{position:absolute;right:0;top:0;width:470px;display:flex;flex-direction:column;gap:16px}
+.s-vama .proof .stat{padding:20px 26px}
+.s-vama .proof .stat b{font-size:64px}
+.s-vama .proof .stat span{margin-top:6px}
+.flow{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px}
+.flow .st{flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-size:22px;font-weight:700}
+.flow .st small{display:block;font:500 15px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin-bottom:4px}
+.flow .st.you{background:var(--pink);border-color:var(--pink);color:#070708}.flow .st.you small{color:#070708}
+.flow .ar{color:var(--pink);font-size:28px}
+/* plan */
+.s-plan table{border-collapse:collapse;width:1040px}
+.s-plan th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:18px;font-weight:500;color:var(--mute);text-align:left;padding:0 20px 16px 0;border-bottom:2px solid var(--text)}
+.s-plan td{font-size:30px;padding:24px 20px 24px 0;border-bottom:1.5px solid var(--line)}
+.s-plan td.e{font-family:'Anton',Impact,sans-serif;font-size:48px}
+.s-plan td.c{font-family:'Anton',Impact,sans-serif;font-size:48px;color:var(--pink)}
+.s-plan .note{font-size:22px;line-height:1.45;color:var(--mute);margin-top:24px;width:1040px}
+.s-plan .inc{position:absolute;right:0;top:0;width:600px}
+.s-plan .inc ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:16px}
+.s-plan .inc li{font-size:24px;line-height:1.35;padding-left:34px;position:relative;color:#e6e6ec}
+.s-plan .inc li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border-radius:4px;background:var(--pink)}
+.s-plan .terms{margin-top:22px;border:1.5px dashed rgba(255,61,139,.6);border-radius:18px;padding:20px 24px;font-size:22px;color:var(--text)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.on .tile,.on .wf,.on .stat,.on .row3,.on .card,.on .flow .st{animation:rise .55s ease both}
+.on .tile:nth-child(2),.on .wf:nth-child(2),.on .stat:nth-child(2),.on .row3:nth-of-type(2),.on .card:nth-child(2),.on .flow .st:nth-child(3){animation-delay:.07s}
+.on .tile:nth-child(3),.on .wf:nth-child(3),.on .stat:nth-child(3),.on .row3:nth-of-type(3),.on .card:nth-child(3),.on .flow .st:nth-child(5){animation-delay:.14s}
+.on .tile:nth-child(4),.on .stat:nth-child(4),.on .row3:nth-of-type(4),.on .flow .st:nth-child(7){animation-delay:.21s}
+.on .tile:nth-child(5),.on .flow .st:nth-child(9){animation-delay:.28s}
+.on .tile:nth-child(n+6){animation-delay:.32s}
+.s-cover .top .lock{visibility:hidden}
+.tiles.i4{grid-template-columns:repeat(4,1fr)}
+.tile img.wm.big{max-width:170px;max-height:80px}
+.tile{height:150px}.tile img.ic{width:72px;height:72px}
+.s-about .grp+.tiles{margin-bottom:34px}
+.s-price .card p+p{margin-top:12px}
+.s-price .cards{gap:24px}
+.wf .shot{height:400px}
+.blurbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45)}
+.wf .duo{position:relative}
+.s-vama .row{height:470px}
+.s-vama .v1,.s-vama .v2,.s-vama .v3,.s-vama .v4{height:470px}
+.s-vama .v1{left:0;width:336px}.s-vama .v2{left:360px;width:336px}
+.s-vama .v3{left:720px;width:264px}.s-vama .v4{left:1008px;width:264px}
+.s-vama .proof{width:428px;height:470px;justify-content:space-between}
+.s-vama .proof .stat{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s-vama .tag{top:16px;bottom:auto}
+.s-plan td{padding:32px 20px 32px 0}
+.s-plan .inc{top:0}
 
 .hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
 </style></head><body>
 <div id="stage">
-<section data-i="0" id="cover" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<div class="cbg"></div><div class="shade"></div>
-<p class="eyebrow">OpenDirector × VAMA · Pitch</p>
-<h1 class="cover-title">AI videos at <em>half the cost</em></h1>
-<p class="cover-sub">The Higgsfield alternative your editors already use, now set up to turn <b>one script into finished ads in every language</b>.</p>
-<p class="brand">Prepared for Vipin Yadav, VAMA</p>
+<section data-i="0" class="s-cover"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="glow" style="left:1150px;top:120px;width:760px;height:760px;background:rgba(255,61,139,.22)"></div>
+<div class="glow" style="left:-200px;top:600px;width:700px;height:600px;background:rgba(155,123,242,.12)"></div>
+<div class="copy">
+  <div class="lockup"><img class="od" src="assets/logos/od-white.png" alt="OpenDirector"><span>×</span><img class="vm" src="assets/logos/vama-white.svg" alt="VAMA"></div>
+  <h1>AI ads in<br>every language.<br><em>Half the cost.</em></h1>
+  <p class="sub">OpenDirector is the Higgsfield alternative to <b>create and edit</b> AI videos, at <b>about 50% of the price</b>, with credits that never expire.</p>
+</div>
+<div class="ad a1"><img src="assets/vama_marathi.jpg" alt=""><span class="tag"><b>MR</b> Marathi</span></div>
+<div class="ad a3"><img src="assets/vama_hinglish.jpg" alt=""><span class="tag" style="left:auto;right:16px"><b>HI-EN</b> Hinglish</span></div>
+<div class="ad a2"><img src="assets/vama_hindi.jpg" alt=""><span class="tag"><b>HI</b> Hindi</span></div>
+<p class="prep mono">Prepared for Vipin Yadav, VAMA · Made on OpenDirector, 6 Dec</p>
+<div class="foot"><span class="mono num"><b>01</b> / 07</span><div class="bar"><i style="width:14.3%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
 
-<div class="foot"><span class="mono num"><b>01</b> / 07</span><div class="bar"><i style="width:14.3%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
-
-<section data-i="1" id="about" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">Who we are</p>
-<h2>IIT-built. <em>Trusted by 14 brands.</em></h2>
-<div class="about">
-<div>
-<p class="quote">Co-founded by IIT Kharagpur and IIT Bombay grads.</p>
-<p class="lead">Funded by South Park Commons.</p>
-</div>
-<div>
-<div class="grp">
-<p class="note">Indian clients</p>
-<div class="chips"><span class="chip">TrueMeds</span><span class="chip">AppsforBharat (Sri Mandir)</span><span class="chip me">VAMA</span><span class="chip">Zudo</span><span class="chip">Seekho</span><span class="chip">KukuFM</span><span class="chip">Redcliff Labs</span><span class="chip">MySivi</span><span class="chip">Lokal</span><span class="chip">VerticalTV</span></div>
-</div>
-<div class="grp">
-<p class="note">International clients</p>
-<div class="chips"><span class="chip">HUL</span><span class="chip">P&amp;G</span><span class="chip">Cargo Butler</span><span class="chip">D’BakerAid</span></div>
-</div>
-</div>
+<section data-i="1" class="s-about"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">Who we are</span><h2>IIT-built. <em>Trusted by 14 brands.</em></h2></div></div>
+<div class="body">
+ <div class="left">
+  <p class="big">A Higgsfield alternative to create and edit AI videos at <em>50% of the cost.</em></p>
+  <span class="spc"><i></i>Funded by South Park Commons</span>
+  <div class="facts">
+   <div><b>IIT KGP × IIT B</b><span>Co-founded by IIT Kharagpur and IIT Bombay grads</span></div>
+   <div><b>10 + 4</b><span>Indian and international brands shipping with us</span></div>
+  </div>
+ </div>
+ <div class="wall">
+  <p class="grp">India</p>
+  <div class="tiles">
+<div class="tile me"><img class="ic" src="assets/logos/vama.png" alt="VAMA"><span>VAMA</span></div>
+<div class="tile "><img class="ic" src="assets/logos/mysivi.png" alt="MySivi"><span>MySivi</span></div>
+<div class="tile "><img class="ic" src="assets/logos/truemeds.png" alt="TrueMeds"><span>TrueMeds</span></div>
+<div class="tile "><img class="ic" src="assets/logos/srimandir.png" alt="Sri Mandir"><span>Sri Mandir</span></div>
+<div class="tile "><img class="ic" src="assets/logos/seekho.png" alt="Seekho"><span>Seekho</span></div>
+<div class="tile "><img class="ic" src="assets/logos/kukufm.png" alt="Kuku FM"><span>Kuku FM</span></div>
+<div class="tile "><img class="ic" src="assets/logos/zudo.png" alt="Zudo"><span>Zudo</span></div>
+<div class="tile "><img class="ic" src="assets/logos/lokal.png" alt="Lokal"><span>Lokal</span></div>
+<div class="tile "><img class="ic" src="assets/logos/verticaltv.png" alt="VerticalTV"><span>VerticalTV</span></div>
+<div class="tile"><img class="wm big" src="assets/logos/redcliffe.png" alt="Redcliffe Labs"></div>
+  </div>
+  <p class="grp">International</p>
+  <div class="tiles i4">
+   <div class="tile"><img class="wm" src="assets/logos/hul.png" alt="HUL" style="max-height:66px"><span>Hindustan Unilever</span></div>
+   <div class="tile"><img class="wm" src="assets/logos/pg.svg" alt="P&amp;G" style="max-height:70px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/cargobutler.png" alt="Cargo Butler" style="max-height:84px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/dbakeraid.png" alt="D'BakerAid" style="max-width:220px"></div>
+  </div>
+ </div>
 </div>
 <div class="foot"><span class="mono num"><b>02</b> / 07</span><div class="bar"><i style="width:28.6%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
-<section data-i="2" id="pricing"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">Pricing</p>
-<h2>Half the price. <em>Credits never expire.</em></h2>
-<div class="pricewrap">
-<table class="price">
-<tr><th>Seedance 2.5 · one 10 s clip</th><th>OpenDirector</th><th>Higgsfield</th><th>You save</th></tr>
-<tr><td>720p</td><td class="od">$2.54</td><td>$5.25</td><td class="save">52%</td></tr>
-<tr><td>1080p</td><td class="od">$6.26</td><td>$12.00</td><td class="save">48%</td></tr>
-<tr><td>4K</td><td class="od">$10.05</td><td>$21.00</td><td class="save">52%</td></tr>
-</table>
-<div class="side">
-<div class="card"><p class="n">Lifetime credits</p><h3>No expiry</h3><p>Higgsfield’s monthly credits expire. Ours stay until you use them.</p></div>
-<div class="card"><p class="n">Simple billing</p><h3>1 credit = $1</h3><p>20–50% cheaper than Higgsfield across models, depending on the plan you compare.</p></div>
+<section data-i="2" class="s-price"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">Pricing and speed</span><h2>Half the price. <em>No queue.</em></h2></div></div>
+<div class="body">
+ <div class="chart">
+  <div class="ch-h"><span>Seedance 2.5 · one 10 s clip</span><span>You save</span></div>
+  <div class="row3"><span class="res">720p</span><div class="bars"><div class="br od"><i style="width:57px"></i><b>$2.54</b></div><div class="br hf"><i style="width:118px"></i><span>$5.25</span></div></div><span class="sv">52%<small>cheaper</small></span></div>
+  <div class="row3"><span class="res">1080p</span><div class="bars"><div class="br od"><i style="width:140px"></i><b>$6.26</b></div><div class="br hf"><i style="width:269px"></i><span>$12.00</span></div></div><span class="sv">48%<small>cheaper</small></span></div>
+  <div class="row3"><span class="res">4K</span><div class="bars"><div class="br od"><i style="width:225px"></i><b>$10.05</b></div><div class="br hf"><i style="width:470px"></i><span>$21.00</span></div></div><span class="sv">52%<small>cheaper</small></span></div>
+  <div class="legend"><span><i style="background:var(--pink)"></i>OpenDirector</span><span><i style="background:#3a3a44"></i>Higgsfield</span></div>
+ </div>
+ <div class="cards">
+  <div class="card"><span class="k">Parallel generations</span>
+   <div class="vs"><div class="o"><b>No limit</b><span>OpenDirector</span></div><div class="h"><b>3</b><span>Higgsfield</span></div></div>
+   <p>Every VAMA editor generates at once from one account.</p></div>
+  <div class="card"><span class="k">Lifetime credits</span><h3>Credits never expire</h3><p>Higgsfield's monthly credits lapse. Ours stay until you use them.</p><p><b style="color:var(--text)">1 credit = $1.</b> Editing and renders use no credits.</p></div>
+ </div>
+ <p class="src">Source: opendirector.co/higgsfield-vs-opendirector, prices as of 23 Nov 2026.</p>
 </div>
-</div>
-<p class="note" style="margin-top:32px">Source: opendirector.co/higgsfield-vs-opendirector, 23 Nov 2026.</p>
 <div class="foot"><span class="mono num"><b>03</b> / 07</span><div class="bar"><i style="width:42.9%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="3" id="usps" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">Why teams switch</p>
-<h2>No queue. <em>Three workflows.</em></h2>
-<div class="usp">
-<div>
-<div class="vs">
-<div class="stat"><p class="num">No limit</p><p class="lbl">parallel generations on OpenDirector</p></div>
-<div class="stat"><p class="num" style="color:#BFC4B8">3</p><p class="lbl">at a time on Higgsfield</p></div>
-</div>
-<p class="lead">One account for the whole team: every editor generates at once, with no extra IDs to buy.</p>
-</div>
-<div class="wf">
-<div class="card"><p class="n">01 · Competitor tracking</p><h3>Every competitor ad, every morning</h3><p>Pulled daily, tagged by format, angle, hook and script.</p></div>
-<div class="card"><p class="n">02 · Competitor cloning</p><h3>“Remix this ad” in one click</h3><p>A winning ad + VAMA’s brand rules = a finished VAMA video.</p></div>
-<div class="card"><p class="n">03 · Editing inside Claude</p><h3>From script to final edit, no timeline</h3><p>Captions, B-roll, music, resizes and end cards from one prompt.</p></div>
-</div>
-</div>
+<section data-i="3" class="s-wf"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">What teams use most</span><h2>Three workflows. <em>One account.</em></h2></div></div>
+<div class="body"><div class="cols">
+ <div class="wf"><div class="shot"><img src="assets/od_tracking_top_c.jpg" alt="" style="object-position:0 0"></div>
+  <div class="txt"><span class="n">01 · Competitor tracking</span><h3>Every competitor ad, every morning</h3><p>Pulled daily from the Meta Ad Library and tagged by format, angle, hook and script.</p></div></div>
+ <div class="wf"><div class="shot"><div class="blurbg" style="background-image:url(assets/mysivi_howareyou.jpg)"></div><div class="duo"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="tag" style="left:auto;right:16px"><b>MySivi</b> clone</span></div>
+  <div class="txt"><span class="n">02 · Competitor cloning</span><h3>Remix a winning ad in your brand</h3><p>A proven ad plus your brand rules becomes a finished video with your cast and product.</p></div></div>
+ <div class="wf"><div class="shot"><div class="duo"><img src="assets/vama_vo_idol.jpg" alt=""><img src="assets/vama_vo_shop.jpg" alt=""></div></div>
+  <div class="txt"><span class="n">03 · Editing inside Claude</span><h3>From script to final edit, no timeline</h3><p>Captions, B-roll, music, resizes and end cards from one prompt.</p></div></div>
+</div></div>
 <div class="foot"><span class="mono num"><b>04</b> / 07</span><div class="bar"><i style="width:57.1%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="4" id="case"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">Case study · production velocity and cost</p>
-<h2>MySivi: same editors, <em>more ads</em></h2>
-<div class="stats">
-<div class="stat"><p class="num">15</p><p class="lbl">editors working from one account</p></div>
-<div class="stat"><p class="num">8–10</p><p class="lbl">videos per editor per day</p></div>
-<div class="stat"><p class="num">~80 min</p><p class="lbl">hands-off for a complex cloned ad, start to finished edit</p></div>
-<div class="stat"><p class="num">0</p><p class="lbl">editors cut in 8 months; output went up instead</p></div>
+<section data-i="4" class="s-my"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="glow" style="left:1250px;top:150px;width:640px;height:700px;background:rgba(255,61,139,.18)"></div>
+<div class="left">
+ <div class="brand"><img src="assets/logos/mysivi.png" alt="MySivi"><div><b>MySivi</b><span>Case study · production velocity and cost</span></div></div>
+ <h2>Same editors.<br><em>Far more ads.</em></h2>
+ <div class="stats">
+  <div class="stat"><b>15</b><span>editors working from one account</span></div>
+  <div class="stat"><b>8–10</b><span>videos per editor, per day</span></div>
+  <div class="stat"><b>~80 min</b><span>hands-off for a complex cloned ad, start to final edit</span></div>
+  <div class="stat"><b>≥20%</b><span>direct saving against Higgsfield, before editor time</span></div>
+ </div>
 </div>
-<div class="band"><p><b>At VAMA, 6 Dec:</b> 40 talking-head ads · 5 products × 8 languages · 31 finished in 1 h 23 min · ≈ $2 per ad</p></div>
-<p class="note" style="margin-top:24px">Direct cost saving against Higgsfield: at least 20%, before counting the editor time saved.</p>
-<div class="foot"><span class="mono num"><b>05</b> / 07</span><div class="bar"><i style="width:71.4%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
+<div class="ad b1"><img src="assets/mysivi_robot.jpg" alt=""></div>
+<div class="ad b2"><img src="assets/mysivi_howareyou.jpg" alt=""><span class="tag"><b>Cloned</b> ad</span></div>
+<div class="foot"><span class="mono num"><b>05</b> / 07</span><div class="bar"><i style="width:71.4%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
-<section data-i="5" id="editing"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">Editing inside Claude</p>
-<h2>Paste a script. <em>Get finished ads.</em></h2>
-<div class="steps">
-<div class="step"><p class="n">01</p><h3>Script</h3><p>Paste it. Claude picks the format and asks languages, size and resolution.</p></div>
-<div class="step"><p class="n">02</p><h3>Cost</h3><p>One total, checked against the balance before anything runs.</p></div>
-<div class="step you"><p class="n">03 · You approve</p><h3>Presenters</h3><p>One per language, dressed and speaking for that region.</p></div>
-<div class="step"><p class="n">04</p><h3>Clips</h3><p>All in parallel, with automatic retries.</p></div>
-<div class="step"><p class="n">05</p><h3>Edit</h3><p>Captions, B-roll, music, VAMA end card, 9:16 and 4:5.</p></div>
-<div class="step you"><p class="n">06 · You approve</p><h3>Final ads</h3><p>One link per ad, named by product and language.</p></div>
+<section data-i="5" class="s-vama"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">Already working for VAMA</span><h2>40 ads. <em>8 languages. One run.</em></h2></div></div>
+<div class="body">
+ <div class="row">
+  <div class="ad v1"><img src="assets/vama_marathi.jpg" alt=""><span class="tag"><b>MR</b> Kirtimukh</span></div>
+  <div class="ad v2"><img src="assets/vama_hinglish.jpg" alt=""><span class="tag"><b>HI-EN</b> Sanwariya</span></div>
+  <div class="ad v3"><img src="assets/vama_hindi.jpg" alt=""><span class="tag"><b>HI</b> Rinmukti</span></div>
+  <div class="ad v4"><img src="assets/vama_vo_idol.jpg" alt=""><span class="tag"><b>VO</b> ad</span></div>
+ </div>
+ <div class="proof">
+  <div class="stat"><b>31 in 1 h 23 m</b><span>finished ads, from one pasted script</span></div>
+  <div class="stat"><b>≈ $2 / ad</b><span>5 products × 8 languages, 6 Dec</span></div>
+ </div>
+ <div class="flow">
+  <div class="st"><small>01</small>Paste script</div><span class="ar">→</span>
+  <div class="st you"><small>You approve</small>Presenters</div><span class="ar">→</span>
+  <div class="st"><small>03</small>Clips, in parallel</div><span class="ar">→</span>
+  <div class="st"><small>04</small>Edit + end card</div><span class="ar">→</span>
+  <div class="st you"><small>You approve</small>Final ads</div>
+ </div>
 </div>
-<div class="callout"><span class="pill">Status every 1.5 min</span><span class="pill">Editing and rendering use no credits</span></div>
-<div class="foot"><span class="mono num"><b>06</b> / 07</span><div class="bar"><i style="width:85.7%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>06</b> / 07</span><div class="bar"><i style="width:85.7%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
-<section data-i="6" id="plan" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<p class="eyebrow">A lump-sum plan for VAMA</p>
-<h2>VAMA’s month, <em>in numbers</em></h2>
-<table class="grid">
-<tr><th style="color:#BFC4B8;border-color:#F4F3EE">Editors</th><th style="color:#BFC4B8;border-color:#F4F3EE">Ads per day (9 h)</th><th style="color:#BFC4B8;border-color:#F4F3EE">Ads per month (22 days)</th><th style="color:#BFC4B8;border-color:#F4F3EE">Credits per month</th></tr>
-<tr><td class="big" style="border-color:#2C3029">5</td><td style="border-color:#2C3029">40–50</td><td style="border-color:#2C3029">880–1,100</td><td class="big" style="border-color:#2C3029;color:#FF3D8B">$1,760–2,200</td></tr>
-<tr><td class="big" style="border-color:#2C3029">10</td><td style="border-color:#2C3029">80–100</td><td style="border-color:#2C3029">1,760–2,200</td><td class="big" style="border-color:#2C3029;color:#FF3D8B">$3,520–4,400</td></tr>
-<tr><td class="big" style="border-color:#2C3029">15</td><td style="border-color:#2C3029">120–150</td><td style="border-color:#2C3029">2,640–3,300</td><td class="big" style="border-color:#2C3029;color:#FF3D8B">$5,280–6,600</td></tr>
-</table>
-<p class="lead">At ≈ $2 per ad, as measured on VAMA’s own batch. Credits never expire, so a slow month carries over. Lump-sum discount and terms: [to confirm].</p>
-<div class="foot"><span class="mono num"><b>07</b> / 07</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
+<section data-i="6" class="s-plan"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">A lump-sum plan for VAMA</span><h2>VAMA's month, <em>in numbers</em></h2></div></div>
+<div class="body">
+ <table>
+  <tr><th>Editors</th><th>Ads / day (9 h)</th><th>Ads / month (22 days)</th><th>Credits / month</th></tr>
+  <tr><td class="e">5</td><td>40–50</td><td>880–1,100</td><td class="c">$1,760–2,200</td></tr>
+  <tr><td class="e">10</td><td>80–100</td><td>1,760–2,200</td><td class="c">$3,520–4,400</td></tr>
+  <tr><td class="e">15</td><td>120–150</td><td>2,640–3,300</td><td class="c">$5,280–6,600</td></tr>
+ </table>
+ <p class="note">At ≈ $2 per ad, as measured on VAMA's own batch. Credits never expire, so a slow month carries over.</p>
+ <div class="inc"><span class="kick">What's included</span>
+  <ul>
+   <li>One account for every editor, no cap on parallel generations</li>
+   <li>VAMA's script-to-video skill, already set up</li>
+   <li>Competitor tracking and cloning for VAMA's category</li>
+   <li>Editing and renders at no credit cost</li>
+  </ul>
+  <div class="terms">Lump-sum discount and terms: <b>[to confirm]</b></div>
+ </div>
+</div>
+<div class="foot"><span class="mono num"><b>07</b> / 07</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Plan</span></div><div class="grain"></div></section>
 
 </div>
 <div class="hint">← → · F fullscreen</div>
