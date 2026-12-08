@@ -56,3 +56,4 @@ table.price td.save{color:var(--pink)}
 .fact{border-left-color:var(--pink)}
 .hl{color:var(--pink)}
 .vs .stat .num{white-space:nowrap;font-size:84px!important}
+#cover .brand{position:absolute;left:96px;bottom:150px;width:1200px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;font-weight:500;color:var(--mute)!important}
