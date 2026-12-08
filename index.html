@@ -250,7 +250,31 @@ em{font-style:normal;color:var(--pink)}
 .dq{margin-top:22px;border-left:4px solid var(--pink);padding:4px 0 4px 24px}
 .dq p{font-size:21px;line-height:1.45;color:#e6e6ec;font-style:italic}
 .dq span{display:block;margin-top:10px;font-size:19px;color:var(--mute)}.dq span b{color:var(--text)}
+/* videos */
+.vc{position:relative;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:#000;cursor:pointer;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.vc video{display:block;width:100%;height:100%;object-fit:cover}
+.vc .tag{font-size:16px;padding:7px 14px;left:12px;bottom:12px}
+.vc .snd{position:absolute;right:12px;top:12px;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.08em;background:rgba(7,7,8,.75);border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;color:var(--text);opacity:.85}
+.vc:hover{border-color:var(--pink)}
+.wf .shot.cmp{background:#000}
+.wf .shot.cmp .vc{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+.wf .shot.cmp video{object-fit:contain}
+.wf .shot.cmp .tag{display:none}
+.agrid{display:flex;gap:20px;height:620px}
+.agrid .wide{display:flex;flex-direction:column;gap:16px;width:540px;flex:none}
+.agrid .wide .vc{height:302px}
+.agrid .tall{flex:1;height:620px}
+.s-vama2 .vrow{position:absolute;left:0;top:0;display:flex;gap:24px;height:600px}
+.s-vama2 .r45{width:474px;height:600px}
+.s-vama2 .r916{width:338px;height:600px}
+.s-vama2 .proof{position:absolute;right:0;top:0;width:330px;height:600px;display:flex;flex-direction:column;gap:16px}
+.s-vama2 .proof .stat{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 24px}
+.s-vama2 .proof .stat b{font-size:52px}
+.s-vama2 .proof .stat span{font-size:19px}
 
+#lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
+#lb .x{font:12px 'JetBrains Mono',monospace;color:#888;letter-spacing:.08em}
 .hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
 </style></head><body>
 <div id="stage">
@@ -265,7 +289,7 @@ em{font-style:normal;color:var(--pink)}
 <div class="ad a1"><img src="assets/vama_marathi.jpg" alt=""><span class="tag"><b>MR</b> Marathi</span></div>
 <div class="ad a3"><img src="assets/vama_hinglish.jpg" alt=""><span class="tag" style="left:auto;right:16px"><b>HI-EN</b> Hinglish</span></div>
 <div class="ad a2"><img src="assets/vama_hindi.jpg" alt=""><span class="tag"><b>HI</b> Hindi</span></div>
-<div class="foot"><span class="mono num"><b>01</b> / 08</span><div class="bar"><i style="width:12.5%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>01</b> / 09</span><div class="bar"><i style="width:11.1%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
 
 <section data-i="1" class="s-about"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="hd"><div><span class="kick">Who we are</span><h2>IIT-built. <em>Trusted by 14 brands.</em></h2></div></div>
@@ -303,7 +327,7 @@ em{font-style:normal;color:var(--pink)}
   </div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>02</b> / 08</span><div class="bar"><i style="width:25.0%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>02</b> / 09</span><div class="bar"><i style="width:22.2%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
 <section data-i="2" class="s-price"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="hd"><div><span class="kick">Pricing and speed</span><h2>Half the price. <em>No queue.</em></h2></div></div>
@@ -323,19 +347,19 @@ em{font-style:normal;color:var(--pink)}
  </div>
  <p class="src">Source: opendirector.co/higgsfield-vs-opendirector, prices as of 23 Nov 2026.</p>
 </div>
-<div class="foot"><span class="mono num"><b>03</b> / 08</span><div class="bar"><i style="width:37.5%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>03</b> / 09</span><div class="bar"><i style="width:33.3%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
 <section data-i="3" class="s-wf"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="hd"><div><span class="kick">Workflows</span><h2>Three workflows <em>teams use most</em></h2></div></div>
 <div class="body"><div class="cols">
  <div class="wf"><div class="shot"><img src="assets/od_tracking_top_c.jpg" alt="" style="object-position:0 0"></div>
   <div class="txt"><span class="n">01 · Competitor tracking</span><h3>Every competitor ad, every morning</h3><p>Pulled daily from the Meta Ad Library and tagged by format, angle, hook and script.</p></div></div>
- <div class="wf"><div class="shot"><div class="blurbg" style="background-image:url(assets/mysivi_howareyou.jpg)"></div><div class="duo"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="tag" style="left:auto;right:16px"><b>MySivi</b> clone</span></div>
-  <div class="txt"><span class="n">02 · MySivi clone</span><h3>A winning ad, remade for MySivi</h3><p>A competitor's proven ad plus MySivi's brand rules became a finished MySivi video with its own cast.</p></div></div>
+ <div class="wf"><div class="shot cmp"><div class="vc fill"><video data-src="assets/video/mysivi_vs_supernova.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Supernova</b> vs <b>MySivi</b></span><span class="snd">▶ Sound</span></div></div>
+  <div class="txt"><span class="n">02 · 1:1 clone · MySivi</span><h3>Supernova's ad, remade for MySivi</h3><p>Same script beats, shots and timing as the competitor's winning ad, with MySivi's cast, robot, brand and end card.</p></div></div>
  <div class="wf"><div class="shot"><div class="duo"><img src="assets/vama_vo_idol.jpg" alt=""><img src="assets/vama_vo_shop.jpg" alt=""></div></div>
   <div class="txt"><span class="n">03 · End-to-end ads inside Claude</span><h3>Script in, finished ad out</h3><p>Presenters, clips, voice, captions, B-roll, music and end card, all from one chat in Claude.</p></div></div>
 </div></div>
-<div class="foot"><span class="mono num"><b>04</b> / 08</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>04</b> / 09</span><div class="bar"><i style="width:44.4%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
 <section data-i="4" class="s-my"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="glow" style="left:1250px;top:150px;width:640px;height:700px;background:rgba(255,61,139,.18)"></div>
@@ -359,29 +383,38 @@ em{font-style:normal;color:var(--pink)}
 </div>
 <div class="ad b1"><img src="assets/mysivi_robot.jpg" alt=""></div>
 <div class="ad b2"><img src="assets/mysivi_howareyou.jpg" alt=""><span class="tag"><b>Cloned</b> ad</span></div>
-<div class="foot"><span class="mono num"><b>05</b> / 08</span><div class="bar"><i style="width:62.5%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>05</b> / 09</span><div class="bar"><i style="width:55.6%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
 <section data-i="5" class="s-ads"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
-<div class="hd"><div><span class="kick">Proof</span><h2>Ads we have <em>already made</em></h2></div></div>
-<div class="body">
- <div class="gal">
-  <div class="ad g"><img src="assets/vama_hindi.jpg" alt=""><span class="tag"><b>VAMA</b> Hindi</span></div>
-  <div class="ad g"><img src="assets/vama_vo_idol.jpg" alt=""><span class="tag"><b>VAMA</b> VO</span></div>
-  <div class="ad g"><img src="assets/vama_marathi.jpg" alt=""><span class="tag"><b>VAMA</b> Marathi</span></div>
-  <div class="ad g"><img src="assets/sm_rahu.jpg" alt=""><span class="tag"><b>Sri Mandir</b> </span></div>
-  <div class="ad g"><img src="assets/sm_makar.jpg" alt=""><span class="tag"><b>Sri Mandir</b> </span></div>
-  <div class="ad g"><img src="assets/mysivi_robot.jpg" alt=""><span class="tag"><b>MySivi</b> </span></div>
-  <div class="ad g"><img src="assets/mysivi_howareyou.jpg" alt=""><span class="tag"><b>MySivi</b> Clone</span></div>
+<div class="hd"><div><span class="kick">Selected work</span><h2>Ads we have <em>already made</em></h2></div><p class="side">Every video here was made on OpenDirector. Click one to watch with sound.</p></div>
+<div class="body"><div class="agrid">
+ <div class="wide">
+  <div class="vc "><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/5a2fb89efe764394a2a4596d3ad4a608/ref_rain_confession_hindi_1080p.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Hindi film</b> The Rain Confession</span><span class="snd">▶ Sound</span></div>
+  <div class="vc "><video data-src="https://media.opendirector.co/videos/ffmpeg_28f5b2b6223f18065066c5950c331633.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Pizza Hut</b> Cheese Burst</span><span class="snd">▶ Sound</span></div>
  </div>
- <div class="strip">
-  <div><b>40</b><span>VAMA ads in one run, 5 products × 8 languages</span></div>
-  <div><b>31 in 1 h 23 m</b><span>finished, from one pasted script</span></div>
-  <div><b>≈ $2</b><span>per finished VAMA ad</span></div>
+ <div class="vc tall"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Pitru Paksha</span><span class="snd">▶ Sound</span></div>
+ <div class="vc tall"><video data-src="https://storage.googleapis.com/surgegrowth-media/videos/fb_1797044171709100.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Naga Devata</span><span class="snd">▶ Sound</span></div>
+ <div class="vc tall"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/7fc85eb91ec0477b90d4061c98daad48/ref_cheerio_ugc.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Cheerio</b> UGC ad</span><span class="snd">▶ Sound</span></div>
+</div></div>
+<div class="foot"><span class="mono num"><b>06</b> / 09</span><div class="bar"><i style="width:66.7%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
+
+<section data-i="6" class="s-vama2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<div class="hd"><div><span class="kick">Made by VAMA's team</span><h2>Already generated <em>by VAMA</em></h2></div><p class="side">Made by VAMA's editors on OpenDirector during the trial. Click one to watch with sound.</p></div>
+<div class="body">
+ <div class="vrow">
+  <div class="vc r45"><video data-src="assets/video/vama_marathi.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>MR</b> Marathi</span><span class="snd">▶ Sound</span></div>
+  <div class="vc r45"><video data-src="assets/video/vama_hinglish.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>HI-EN</b> Hinglish</span><span class="snd">▶ Sound</span></div>
+  <div class="vc r916"><video data-src="assets/video/vama_hindi.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>HI</b> Hindi</span><span class="snd">▶ Sound</span></div>
+ </div>
+ <div class="proof">
+  <div class="stat"><b>40</b><span>talking-head ads in one run, 5 products × 8 languages</span></div>
+  <div class="stat"><b>31 in 1 h 23 m</b><span>finished, from one pasted script</span></div>
+  <div class="stat"><b>≈ $2</b><span>per finished ad</span></div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>06</b> / 08</span><div class="bar"><i style="width:75.0%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>07</b> / 09</span><div class="bar"><i style="width:77.8%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
-<section data-i="6" class="s-help"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<section data-i="7" class="s-help"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="hd"><div><span class="kick">For VAMA</span><h2>How we help <em>VAMA</em></h2></div></div>
 <div class="body"><div class="pillars">
  <div class="pl"><span class="n">01 · Cost</span><b>≥ 20%</b><h3>Saved from day one</h3><p>At least 20% cheaper than Higgsfield on the enterprise plan, before VAMA changes anything else.</p></div>
@@ -389,9 +422,9 @@ em{font-style:normal;color:var(--pink)}
  <div class="pl"><span class="n">03 · Output per editor</span><b>2–4×</b><h3>More content per person</h3><p>Sri Mandir editors went from 20 to 45–60 videos a week. MySivi went from 200 to 800 videos a month.</p></div>
 </div>
 <p class="bottom">Same editors. <em>More ads. A smaller bill.</em></p></div>
-<div class="foot"><span class="mono num"><b>07</b> / 08</span><div class="bar"><i style="width:87.5%"></i></div><span class="mono sect">For VAMA</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>08</b> / 09</span><div class="bar"><i style="width:88.9%"></i></div><span class="mono sect">For VAMA</span></div><div class="grain"></div></section>
 
-<section data-i="7" class="s-cred"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
+<section data-i="8" class="s-cred"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"><span class="x">×</span><img class="vama" src="assets/logos/vama-white.svg" alt="VAMA"></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>
 <div class="glow" style="left:60px;top:300px;width:700px;height:600px;background:rgba(255,61,139,.16)"></div>
 <div class="hd"><div><span class="kick">Credits</span><h2>Simple credits. <em>Top up any amount.</em></h2></div></div>
 <div class="body">
@@ -410,9 +443,10 @@ em{font-style:normal;color:var(--pink)}
   <div><span>Editing and renders</span><b>$0</b></div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>08</b> / 08</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">For VAMA</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>09</b> / 09</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">For VAMA</span></div><div class="grain"></div></section>
 
 </div>
+<div id="lb"><video controls playsinline></video><span class="x">Esc / click outside to close</span></div>
 <div class="hint">← → · F fullscreen</div>
 <script>
 (()=>{
@@ -421,15 +455,22 @@ em{font-style:normal;color:var(--pink)}
   addEventListener('resize',fit); fit();
   let cur=-1;
   const go=n=>{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
-    history.replaceState(null,'','#'+(n+1));};
+    history.replaceState(null,'','#'+(n+1));
+    document.querySelectorAll('#stage video').forEach(v=>{ if(!ss[n].contains(v)) v.pause(); });
+    ss[n].querySelectorAll('video[data-src]').forEach(v=>{ if(!v.src) v.src=v.dataset.src; v.muted=true; v.play().catch(()=>{}); });};
   go((parseInt(location.hash.slice(1))||1)-1);
   addEventListener('keydown',e=>{const k=e.key;
+    if(lb.classList.contains('on')){ if(k==='Escape') closeLB(); return; }
     if(['ArrowRight','PageDown','Enter',' '].includes(k)){e.preventDefault();go(cur+1);}
     else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1);}
     else if(k==='Home')go(0); else if(k==='End')go(ss.length-1);
     else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
   });
-  addEventListener('click',e=>{ if(e.target.closest('a')) return; go(e.clientX>innerWidth*0.3?cur+1:cur-1); });
+  const lb=document.getElementById('lb'), lbv=lb.querySelector('video');
+  const closeLB=()=>{ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('on'); };
+  addEventListener('click',e=>{ if(e.target.closest('a')) return;
+    if(lb.classList.contains('on')){ if(!e.target.closest('#lb video')) closeLB(); return; }
+    const vc=e.target.closest('.vc'); if(vc){ const v=vc.querySelector('video'); v.pause(); lbv.src=v.dataset.src; lbv.muted=false; lb.classList.add('on'); lbv.play().catch(()=>{}); return; } go(e.clientX>innerWidth*0.3?cur+1:cur-1); });
   let tx=null; addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
   addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); tx=null; });
 })();
