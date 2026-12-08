@@ -13,7 +13,7 @@ for i, sid in enumerate(d['order']):
     names = ['Who we are', 'Why OpenDirector', 'Proof and plan']
     sect = names[max(j for j, st in enumerate(starts) if d['order'].index(st) <= i)]
     n = len(d['order'])
-    top = f'<div class="gridov"></div><div class="top"><div class="lock"><img src="{LOGO}" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>'
+    top = f'<div class="gridov"></div><div class="top"><div class="lock"><img src="{LOGO}" alt="OpenDirector"><span class="x">×</span><span class="vama">VAMA</span></div><span class="mono meta">OpenDirector × VAMA · 08.12.2026</span></div>'
     foot = f'<div class="foot"><span class="mono num"><b>{i+1:02d}</b> / {n:02d}</span><div class="bar"><i style="width:{(i+1)/n*100:.1f}%"></i></div><span class="mono sect">{sect}</span></div><div class="grain"></div>'
     h = re.sub(r'(<section[^>]*>)', lambda m: m.group(1) + top, h, count=1)
     h = h.replace('</section>', foot + '</section>')
@@ -24,7 +24,7 @@ page = f'''<!doctype html>
 <title>{d['title']}</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{height:100%;background:#000;overflow:hidden}}
