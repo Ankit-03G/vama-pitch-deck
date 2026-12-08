@@ -1,0 +1,92 @@
+section{padding:128px;background:#F4F3EE;color:#14160F;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
+section.dark{background:#111310;color:#F4F3EE}
+section.lime{background:#C8F031;color:#111310}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;font-weight:700}
+h1{font-size:112px;line-height:1.02;letter-spacing:-0.02em}
+h2{font-size:64px;line-height:1.08;letter-spacing:-0.01em;margin-top:20px}
+h3{font-size:32px;line-height:1.2}
+p{font-size:28px;line-height:1.4;margin:0}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4F6B00}
+.dark .eyebrow{color:#C8F031}
+.lead{font-size:32px;line-height:1.4;color:#4A5045;margin-top:28px;max-width:1300px}
+.dark .lead{color:#BFC4B8}
+.note{font-size:24px;line-height:1.4;color:#4A5045}
+.dark .note{color:#BFC4B8}
+.brand{position:absolute;left:128px;bottom:64px;width:900px;font-size:24px;font-weight:600;letter-spacing:0.08em;color:#4A5045}
+.dark .brand{color:#BFC4B8}
+.cover-title{margin-top:28px;max-width:1500px}
+.cover-sub{font-size:40px;line-height:1.3;color:#BFC4B8;margin-top:40px;max-width:1400px}
+.hl{color:#C8F031}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.stat{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:20px;padding:36px 32px}
+.dark .stat{background:#1B1E19;border-color:#2C3029}
+.stat .num{font-family:'Space Grotesk',Arial,sans-serif;font-size:88px;font-weight:700;line-height:1;color:#14160F}
+.dark .stat .num{color:#C8F031}
+.stat .lbl{font-size:26px;line-height:1.35;color:#4A5045;margin-top:18px}
+.dark .stat .lbl{color:#BFC4B8}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.step{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:18px;padding:28px 24px}
+.step .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:#4F6B00}
+.step h3{margin-top:12px;font-size:30px}
+.step p{font-size:24px;line-height:1.35;color:#4A5045;margin-top:12px}
+.step.you{background:#C8F031;border-color:#C8F031}
+.step.you .n,.step.you p{color:#111310}
+.callout{margin-top:40px;display:flex;gap:16px;align-items:center}
+.pill{display:inline-block;background:#111310;color:#C8F031;border-radius:999px;padding:10px 24px;font-size:24px;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+.facts{display:flex;flex-direction:column;gap:20px}
+.fact{border-left:6px solid #C8F031;padding:4px 0 4px 28px}
+.fact h3{font-size:36px}
+.fact p{font-size:26px;color:#BFC4B8;margin-top:6px}
+.quote{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;line-height:1.2;font-weight:600}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.card{background:#FFFFFC;border:2px solid #DAD9D0;border-radius:20px;padding:32px 30px}
+.card .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:#4F6B00}
+.card h3{margin-top:12px}
+.card p{font-size:24px;line-height:1.4;color:#4A5045;margin-top:12px}
+.band{margin-top:32px;background:#111310;color:#F4F3EE;border-radius:20px;padding:28px 36px;display:flex;gap:48px}
+.band p{font-size:26px}
+.band b{color:#C8F031}
+table.grid{border-collapse:collapse;margin-top:48px;width:100%}
+table.grid th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#4A5045;font-weight:600;padding:0 24px 18px 0;border-bottom:3px solid #14160F}
+table.grid td{font-size:32px;padding:22px 24px 22px 0;border-bottom:2px solid #DAD9D0}
+table.grid td.big{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.plan .card h3{font-size:34px}
+.todo{display:flex;flex-direction:column;gap:0;margin-top:48px}
+.todo .row{display:grid;grid-template-columns:96px 1fr 260px;align-items:center;padding:24px 0;border-bottom:2px solid #2C3029}
+.todo .row .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700;color:#C8F031}
+.todo .row h3{font-size:32px;color:#F4F3EE}
+.todo .row p{font-size:24px;color:#BFC4B8;margin-top:4px}
+.todo .row .who{font-size:24px;font-weight:600;color:#C8F031;text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stat,.step,.card,.fact,.todo .row{animation:rise .5s ease both}
+.stat:nth-child(2),.step:nth-child(2),.card:nth-child(2),.fact:nth-child(2),.todo .row:nth-child(2){animation-delay:.08s}
+.stat:nth-child(3),.step:nth-child(3),.card:nth-child(3),.fact:nth-child(3),.todo .row:nth-child(3){animation-delay:.16s}
+.stat:nth-child(4),.step:nth-child(4),.card:nth-child(4),.fact:nth-child(4),.todo .row:nth-child(4){animation-delay:.24s}
+.step:nth-child(5),.todo .row:nth-child(5){animation-delay:.32s}
+.step:nth-child(6){animation-delay:.4s}
+.about{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;margin-top:56px}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.chip{background:#1B1E19;border:2px solid #2C3029;color:#F4F3EE;border-radius:999px;padding:12px 26px;font-size:26px;font-weight:600}
+.chip.me{background:#C8F031;border-color:#C8F031;color:#111310}
+.grp+.grp{margin-top:44px}
+.grp .note{text-transform:uppercase;letter-spacing:0.1em;font-weight:600;font-size:24px}
+.pricewrap{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;margin-top:48px}
+table.price{border-collapse:collapse;width:100%}
+table.price th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#4A5045;font-weight:600;padding:0 20px 18px 0;border-bottom:3px solid #14160F}
+table.price td{font-size:34px;padding:26px 20px 26px 0;border-bottom:2px solid #DAD9D0}
+table.price td.od{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
+table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#4F6B00}
+.side{display:flex;flex-direction:column;gap:20px}
+.usp{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;margin-top:56px}
+.vs{display:flex;gap:20px}
+.vs .stat{flex:1}
+.wf{display:flex;flex-direction:column;gap:20px}
+.wf .card{background:#1B1E19;border-color:#2C3029}
+.wf .card h3{color:#F4F3EE}
+.wf .card p{color:#BFC4B8}
+.wf .card .n{color:#C8F031}
+.wf{gap:16px}
+.wf .card{padding:24px 30px}
+.stat .num{font-size:72px}
