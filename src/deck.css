@@ -258,3 +258,6 @@ em{font-style:normal;color:var(--pink)}
 .s-vama2 .proof .stat{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 24px}
 .s-vama2 .proof .stat b{font-size:52px}
 .s-vama2 .proof .stat span{font-size:19px}
+.s-cover .ad.vc{position:absolute}
+.s-cover .a1 .snd,.s-cover .a3 .snd{display:none}
+.s-cover .a1 .tag{bottom:auto;top:16px}
