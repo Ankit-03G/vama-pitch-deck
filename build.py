@@ -2,47 +2,51 @@
 import json, re, pathlib
 R = pathlib.Path(__file__).parent
 d = json.loads((R/'src/deck.json').read_text())
-css = (R/'src/deck.css').read_text()
+css = (R/'src/deck.css').read_text() + '\n' + (R/'src/theme.css').read_text()
 slides = []
+LOGO = 'https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'
 for i, sid in enumerate(d['order']):
     h = (R/f'src/slides/{sid}.html').read_text()
     h = re.sub(r'<aside>.*?</aside>', '', h, flags=re.S)
     h = h.replace('<section ', f'<section data-i="{i}" ', 1)
+    starts = [v['start'] for v in d['sections'].values()]
+    names = ['Who we are', 'Why OpenDirector', 'Proof and plan']
+    sect = names[max(j for j, st in enumerate(starts) if d['order'].index(st) <= i)]
+    n = len(d['order'])
+    top = f'<div class="gridov"></div><div class="top"><div class="lock"><img src="{LOGO}" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>'
+    foot = f'<div class="foot"><span class="mono num"><b>{i+1:02d}</b> / {n:02d}</span><div class="bar"><i style="width:{(i+1)/n*100:.1f}%"></i></div><span class="mono sect">{sect}</span></div><div class="grain"></div>'
+    h = re.sub(r'(<section[^>]*>)', lambda m: m.group(1) + top, h, count=1)
+    h = h.replace('</section>', foot + '</section>')
     slides.append(h)
-LOGO = 'https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'
+LOGO_ = 'https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{d['title']}</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{height:100%;background:#0A0B09;overflow:hidden}}
+html,body{{height:100%;background:#000;overflow:hidden}}
 #stage{{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}}
 #stage>section{{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}}
 #stage>section.on{{opacity:1;visibility:visible;transition:opacity .4s ease}}
 #stage>section:not(.on) *{{animation:none!important}}
 {css}
-.odlogo{{position:absolute;right:128px;top:116px;height:44px;width:auto}}
-.foot{{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:9}}
-.foot i{{display:block;height:100%;background:#C8F031;transition:width .3s}}
-.pgnum{{position:fixed;right:18px;bottom:12px;font:600 13px Inter,Arial,sans-serif;color:#8A8F84;z-index:9;letter-spacing:.06em}}
-.hint{{position:fixed;left:18px;bottom:12px;font:13px Inter,Arial,sans-serif;color:#6B7066;z-index:9}}
+.hint{{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}}
 </style></head><body>
 <div id="stage">
 {chr(10).join(slides)}
 </div>
-<div class="foot"><i id="bar"></i></div><div class="pgnum" id="num"></div><div class="hint">← → to move · F fullscreen</div>
+<div class="hint">← → · F fullscreen</div>
 <script>
 (()=>{{
-  const st=document.getElementById('stage'), ss=[...st.children], bar=document.getElementById('bar'), num=document.getElementById('num');
-  const cov=ss[0]; const lg=document.createElement('img'); lg.src='{LOGO}'; lg.alt='OpenDirector'; lg.className='odlogo'; cov.appendChild(lg);
+  const st=document.getElementById('stage'), ss=[...st.children];
   const fit=()=>{{const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`translate(-50%,-50%) scale(${{k}})`;}};
   addEventListener('resize',fit); fit();
   let cur=-1;
   const go=n=>{{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
-    bar.style.width=((n+1)/ss.length*100)+'%'; num.textContent=(n+1)+' / '+ss.length; history.replaceState(null,'','#'+(n+1));}};
+    history.replaceState(null,'','#'+(n+1));}};
   go((parseInt(location.hash.slice(1))||1)-1);
   addEventListener('keydown',e=>{{const k=e.key;
     if(['ArrowRight','PageDown','Enter',' '].includes(k)){{e.preventDefault();go(cur+1);}}

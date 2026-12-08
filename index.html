@@ -3,10 +3,10 @@
 <title>OpenDirector × VAMA</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0A0B09;overflow:hidden}
+html,body{height:100%;background:#000;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 #stage>section.on{opacity:1;visibility:visible;transition:opacity .4s ease}
@@ -104,22 +104,52 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 .wf .card{padding:24px 30px}
 .stat .num{font-size:72px}
 
-.odlogo{position:absolute;right:128px;top:116px;height:44px;width:auto}
-.foot{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);z-index:9}
-.foot i{display:block;height:100%;background:#C8F031;transition:width .3s}
-.pgnum{position:fixed;right:18px;bottom:12px;font:600 13px Inter,Arial,sans-serif;color:#8A8F84;z-index:9;letter-spacing:.06em}
-.hint{position:fixed;left:18px;bottom:12px;font:13px Inter,Arial,sans-serif;color:#6B7066;z-index:9}
+/* Workshop-deck background: ink, 64px grid, film grain, vignette, top lockup, footer bar. All slides dark. */
+#stage>section{background:#070708!important;color:#F6F6F8;isolation:isolate;padding:176px 128px 150px}
+#stage>section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite!important}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
+.top{position:absolute;left:96px;right:96px;top:56px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.lock{display:flex;align-items:center;gap:22px}.lock img{height:40px;width:auto;display:block}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:#9D9DAA}
+.top .meta{font-size:18px;color:#9D9DAA}
+.foot{position:absolute;left:96px;right:96px;bottom:48px;display:flex;align-items:center;gap:28px;z-index:30}
+.foot .num{font-size:18px;color:#9D9DAA;white-space:nowrap}.foot .num b{color:#F6F6F8;font-weight:500}
+.foot .bar{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.foot .bar i{display:block;height:100%;background:#C8F031}
+.foot .sect{font-size:18px;color:#C8F031;white-space:nowrap}
+/* dark versions of the light-slide parts */
+.eyebrow{color:#C8F031!important}
+.lead,.note,.brand{color:#9D9DAA!important}
+.stat,.card,.step{background:#111114!important;border-color:#26262e!important}
+.stat .num{color:#C8F031!important}
+.stat .lbl,.card p,.step p{color:#9D9DAA!important}
+.card h3,.step h3{color:#F6F6F8}
+.card .n,.step .n{color:#C8F031!important}
+.step.you{background:#C8F031!important;border-color:#C8F031!important}
+.step.you h3,.step.you p,.step.you .n{color:#111310!important}
+table.price th{color:#9D9DAA;border-bottom-color:#F6F6F8}
+table.price td{border-bottom-color:#26262e}
+table.price td.save{color:#C8F031}
+.band{background:#17171b;border:1.5px solid #26262e}
+.pill{background:rgba(17,17,20,.72);border:1.5px solid rgba(255,255,255,.22);color:#C8F031}
+.chip{background:rgba(17,17,20,.72);border:1.5px solid rgba(255,255,255,.22)}
+.chip.me{background:#C8F031;border-color:#C8F031}
+.vs .stat:last-child .num{color:#9D9DAA!important}
+.brand{bottom:120px}
+
+.hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
 </style></head><body>
 <div id="stage">
-<section data-i="0" id="cover" class="dark">
+<section data-i="0" id="cover" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">OpenDirector × VAMA · December 2026</p>
 <h1 class="cover-title">Create and edit AI videos at <span class="hl">50% of the cost.</span></h1>
 <p class="cover-sub">The Higgsfield alternative your editors already use, now set up to turn one script into finished ads in every language.</p>
 <p class="brand">Prepared for Vipin Yadav, VAMA · by Ankit, OpenDirector</p>
 
-</section>
+<div class="foot"><span class="mono num"><b>01</b> / 07</span><div class="bar"><i style="width:14.3%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
-<section data-i="1" id="about" class="dark">
+<section data-i="1" id="about" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">Who we are</p>
 <h2>Built by IIT engineers, trusted by India’s fastest creative teams</h2>
 <div class="about">
@@ -138,9 +168,9 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 </div>
 </div>
 </div>
-</section>
+<div class="foot"><span class="mono num"><b>02</b> / 07</span><div class="bar"><i style="width:28.6%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
-<section data-i="2" id="pricing">
+<section data-i="2" id="pricing"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">Pricing</p>
 <h2>Half the Higgsfield price, and credits never expire</h2>
 <div class="pricewrap">
@@ -156,9 +186,9 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 </div>
 </div>
 <p class="note" style="margin-top:32px">Source: opendirector.co/higgsfield-vs-opendirector, 23 Nov 2026.</p>
-</section>
+<div class="foot"><span class="mono num"><b>03</b> / 07</span><div class="bar"><i style="width:42.9%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="3" id="usps" class="dark">
+<section data-i="3" id="usps" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">Why teams switch</p>
 <h2>No queue, and three time-saving workflows</h2>
 <div class="usp">
@@ -175,9 +205,9 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 <div class="card"><p class="n">03 · Editing inside Claude</p><h3>From script to final edit, no timeline</h3><p>Captions, B-roll, music, resizes and end cards from one prompt.</p></div>
 </div>
 </div>
-</section>
+<div class="foot"><span class="mono num"><b>04</b> / 07</span><div class="bar"><i style="width:57.1%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="4" id="case">
+<section data-i="4" id="case"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">Case study · production velocity and cost</p>
 <h2>MySivi: same editors, many more ads</h2>
 <div class="stats">
@@ -188,9 +218,9 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 </div>
 <div class="band"><p><b>At VAMA, 6 Dec:</b> 40 talking-head ads · 5 products × 8 languages · 31 finished in 1 h 23 min · ≈ $2 per ad</p></div>
 <p class="note" style="margin-top:24px">Direct cost saving against Higgsfield: at least 20%, before counting the editor time saved.</p>
-</section>
+<div class="foot"><span class="mono num"><b>05</b> / 07</span><div class="bar"><i style="width:71.4%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
 
-<section data-i="5" id="editing">
+<section data-i="5" id="editing"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">Editing inside Claude</p>
 <h2>Paste a script, approve twice, get finished ads</h2>
 <div class="steps">
@@ -202,9 +232,9 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 <div class="step you"><p class="n">06 · You approve</p><h3>Final ads</h3><p>One link per ad, named by product and language.</p></div>
 </div>
 <div class="callout"><span class="pill">Status every 1.5 min</span><span class="pill">Editing and rendering use no credits</span></div>
-</section>
+<div class="foot"><span class="mono num"><b>06</b> / 07</span><div class="bar"><i style="width:85.7%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
 
-<section data-i="6" id="plan" class="dark">
+<section data-i="6" id="plan" class="dark"><div class="gridov"></div><div class="top"><div class="lock"><img src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png" alt="OpenDirector"><span class="x">× VAMA</span></div><span class="mono meta">Pitch · Dec 2026</span></div>
 <p class="eyebrow">A lump-sum plan for VAMA</p>
 <h2>What VAMA’s team can make in a month</h2>
 <table class="grid">
@@ -214,19 +244,18 @@ table.price td.save{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700
 <tr><td class="big" style="border-color:#2C3029">15</td><td style="border-color:#2C3029">120–150</td><td style="border-color:#2C3029">2,640–3,300</td><td class="big" style="border-color:#2C3029;color:#C8F031">$5,280–6,600</td></tr>
 </table>
 <p class="lead">At ≈ $2 per ad, as measured on VAMA’s own batch. Credits never expire, so a slow month carries over. Lump-sum discount and terms: [to confirm].</p>
-</section>
+<div class="foot"><span class="mono num"><b>07</b> / 07</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Proof and plan</span></div><div class="grain"></div></section>
 
 </div>
-<div class="foot"><i id="bar"></i></div><div class="pgnum" id="num"></div><div class="hint">← → to move · F fullscreen</div>
+<div class="hint">← → · F fullscreen</div>
 <script>
 (()=>{
-  const st=document.getElementById('stage'), ss=[...st.children], bar=document.getElementById('bar'), num=document.getElementById('num');
-  const cov=ss[0]; const lg=document.createElement('img'); lg.src='https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/d9150a05cf4f4fd0a744f84ed4ca0268/preread-od-logo.png'; lg.alt='OpenDirector'; lg.className='odlogo'; cov.appendChild(lg);
+  const st=document.getElementById('stage'), ss=[...st.children];
   const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`translate(-50%,-50%) scale(${k})`;};
   addEventListener('resize',fit); fit();
   let cur=-1;
   const go=n=>{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
-    bar.style.width=((n+1)/ss.length*100)+'%'; num.textContent=(n+1)+' / '+ss.length; history.replaceState(null,'','#'+(n+1));};
+    history.replaceState(null,'','#'+(n+1));};
   go((parseInt(location.hash.slice(1))||1)-1);
   addEventListener('keydown',e=>{const k=e.key;
     if(['ArrowRight','PageDown','Enter',' '].includes(k)){e.preventDefault();go(cur+1);}
